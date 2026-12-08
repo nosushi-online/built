@@ -91,15 +91,19 @@ export function VenueStep({
         <Label htmlFor="venue-name">{copy("onboarding.field.name")}</Label>
         <Input
           id="venue-name"
+          name="organization"
+          autoComplete="organization"
+          enterKeyHint="next"
           value={draft.name}
           placeholder={copy("onboarding.field.namePlaceholder")}
           aria-invalid={!!errors.name}
+          aria-describedby={errors.name ? "venue-name-error" : undefined}
           data-ocid="onboarding.name_input"
           onChange={(event) => onNameChange(event.target.value)}
         />
         {errors.name && (
           <p
-            role="alert"
+            id="venue-name-error"
             data-ocid="onboarding.name_error"
             className="text-xs font-medium text-destructive"
           >
@@ -115,15 +119,21 @@ export function VenueStep({
           </Label>
           <Input
             id="venue-address"
+            name="street-address"
+            autoComplete="street-address"
+            enterKeyHint="next"
             value={draft.address}
             placeholder={copy("onboarding.field.addressPlaceholder")}
             aria-invalid={!!errors.address}
+            aria-describedby={
+              errors.address ? "venue-address-error" : undefined
+            }
             data-ocid="onboarding.address_input"
             onChange={(event) => onChange("address", event.target.value)}
           />
           {errors.address && (
             <p
-              role="alert"
+              id="venue-address-error"
               data-ocid="onboarding.address_error"
               className="text-xs font-medium text-destructive"
             >
@@ -135,16 +145,24 @@ export function VenueStep({
           <Label htmlFor="venue-phone">{copy("onboarding.field.phone")}</Label>
           <Input
             id="venue-phone"
+            name="tel"
             type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
             value={draft.phone}
             placeholder={copy("onboarding.field.phonePlaceholder")}
             aria-invalid={!!errors.phone}
+            aria-describedby={errors.phone ? "venue-phone-error" : undefined}
             data-ocid="onboarding.phone_input"
             onChange={(event) => onChange("phone", event.target.value)}
           />
           {errors.phone && (
             <p
-              role="alert"
+              id="venue-phone-error"
               data-ocid="onboarding.phone_error"
               className="text-xs font-medium text-destructive"
             >
