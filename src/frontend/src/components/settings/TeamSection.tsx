@@ -116,9 +116,14 @@ export function TeamSection({
               >
                 <Input
                   id="team-invite-email"
+                  name="email"
                   type="email"
                   inputMode="email"
                   autoComplete="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  enterKeyHint="send"
                   data-ocid="settings.team.email_input"
                   placeholder={s("team.invite.emailPlaceholder")}
                   value={email}

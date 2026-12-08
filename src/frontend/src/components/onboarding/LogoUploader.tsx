@@ -73,6 +73,8 @@ export function LogoUploader({
             <img
               src={value}
               alt={t("onboarding.field.logo")}
+              width={64}
+              height={64}
               className="size-full object-cover"
             />
           ) : (

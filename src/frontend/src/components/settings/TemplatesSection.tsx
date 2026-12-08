@@ -299,8 +299,14 @@ export function TemplatesSection({ venueId }: { venueId: bigint }) {
             >
               <Input
                 id="test-recipient"
+                name="email"
                 type="email"
                 inputMode="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="send"
                 data-ocid="settings.templates.recipient_input"
                 placeholder={s("team.invite.emailPlaceholder")}
                 value={recipient}

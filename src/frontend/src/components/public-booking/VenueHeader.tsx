@@ -27,6 +27,8 @@ export function VenueHeader({
           <img
             src={logo}
             alt={name}
+            width={64}
+            height={64}
             className="size-16 shrink-0 rounded-xl border border-border object-cover"
           />
         ) : (
