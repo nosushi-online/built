@@ -97,11 +97,15 @@ export function GuestFormDialog({
   const t = useGuestText();
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
   const [error, setError] = useState<string | null>(null);
+  const [invalidField, setInvalidField] = useState<"name" | "phone" | null>(
+    null,
+  );
 
   useEffect(() => {
     if (!open) return;
     setDraft(guest ? draftFromGuest(guest) : EMPTY_DRAFT);
     setError(null);
+    setInvalidField(null);
   }, [open, guest]);
 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) =>
@@ -111,14 +115,27 @@ export function GuestFormDialog({
     event.preventDefault();
     const input = toInput(draft);
     if (input.name === "" || input.phone === "") {
+      const field = input.name === "" ? "name" : "phone";
       setError(t("guests.form.required"));
+      setInvalidField(field);
+      window.setTimeout(() => {
+        document
+          .getElementById(field === "name" ? "guest-name" : "guest-phone")
+          ?.focus();
+      }, 0);
       return;
     }
     if (!E164.test(input.phone)) {
       setError(t("guests.form.phoneInvalid"));
+      setInvalidField("phone");
+      window.setTimeout(
+        () => document.getElementById("guest-phone")?.focus(),
+        0,
+      );
       return;
     }
     setError(null);
+    setInvalidField(null);
     onSubmit(input);
   };
 
@@ -135,32 +152,76 @@ export function GuestFormDialog({
           <DialogDescription>{t("guests.form.optInHint")}</DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form noValidate onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="guest-name">{t("guests.form.name")}</Label>
+              <Label htmlFor="guest-name">
+                {t("guests.form.name")}
+                <span aria-hidden="true"> *</span>
+              </Label>
               <Input
                 id="guest-name"
+                name="name"
                 data-ocid="guests.form.name_input"
                 value={draft.name}
-                onChange={(event) => set("name", event.target.value)}
+                onChange={(event) => {
+                  const next = event.target.value;
+                  set("name", next);
+                  if (invalidField === "name" && next.trim() !== "") {
+                    setError(null);
+                    setInvalidField(null);
+                  }
+                }}
                 autoComplete="name"
+                enterKeyHint="next"
                 required
+                aria-invalid={invalidField === "name"}
+                aria-describedby={
+                  invalidField === "name" ? "guest-form-error" : undefined
+                }
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="guest-phone">{t("guests.form.phone")}</Label>
+              <Label htmlFor="guest-phone">
+                {t("guests.form.phone")}
+                <span aria-hidden="true"> *</span>
+              </Label>
               <Input
                 id="guest-phone"
+                name="tel"
                 data-ocid="guests.form.phone_input"
                 value={draft.phone}
-                onChange={(event) => set("phone", event.target.value)}
+                onChange={(event) => {
+                  const next = event.target.value;
+                  set("phone", next);
+                  if (
+                    invalidField === "phone" &&
+                    E164.test(next.replace(/[\s.-]/g, ""))
+                  ) {
+                    setError(null);
+                    setInvalidField(null);
+                  }
+                }}
+                type="tel"
                 inputMode="tel"
                 placeholder="+33 6 12 34 56 78"
                 autoComplete="tel"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="next"
                 required
+                aria-invalid={invalidField === "phone"}
+                aria-describedby={
+                  invalidField === "phone"
+                    ? "guest-form-error guest-phone-hint"
+                    : "guest-phone-hint"
+                }
               />
-              <p className="text-xs text-muted-foreground">
+              <p
+                id="guest-phone-hint"
+                className="text-xs text-muted-foreground"
+              >
                 {t("guests.form.phoneHint")}
               </p>
             </div>
@@ -170,11 +231,16 @@ export function GuestFormDialog({
             <Label htmlFor="guest-email">{t("guests.form.email")}</Label>
             <Input
               id="guest-email"
+              name="email"
               data-ocid="guests.form.email_input"
               type="email"
               value={draft.email}
               onChange={(event) => set("email", event.target.value)}
               autoComplete="email"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="next"
             />
           </div>
 
@@ -267,6 +333,7 @@ export function GuestFormDialog({
 
           {error && (
             <p
+              id="guest-form-error"
               data-ocid="guests.form.error"
               className="text-sm font-medium text-destructive"
             >

@@ -273,6 +273,9 @@ export function NewBookingDrawer({
                       </Label>
                       <Input
                         id="new-guest-name"
+                        name="name"
+                        autoComplete="name"
+                        enterKeyHint="next"
                         value={name}
                         onChange={(event) => setName(event.target.value)}
                         data-ocid="booking.guest.name_input"
@@ -286,9 +289,16 @@ export function NewBookingDrawer({
                         </Label>
                         <Input
                           id="new-guest-phone"
+                          name="tel"
+                          type="tel"
                           value={phone}
                           onChange={(event) => setPhone(event.target.value)}
                           inputMode="tel"
+                          autoComplete="tel"
+                          autoCapitalize="none"
+                          autoCorrect="off"
+                          spellCheck={false}
+                          enterKeyHint="next"
                           data-ocid="booking.guest.phone_input"
                           className="h-9 rounded-lg"
                         />
@@ -299,7 +309,13 @@ export function NewBookingDrawer({
                         </Label>
                         <Input
                           id="new-guest-email"
+                          name="email"
                           type="email"
+                          autoComplete="email"
+                          autoCapitalize="none"
+                          autoCorrect="off"
+                          spellCheck={false}
+                          enterKeyHint="done"
                           value={email}
                           onChange={(event) => setEmail(event.target.value)}
                           data-ocid="booking.guest.email_input"

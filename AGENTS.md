@@ -43,3 +43,16 @@
 - Page tasks keep their copy in a page-local fr/en module mirroring TranslationKey so it can be lifted into i18n/dictionaries.ts without changing call sites.
 - Biome rejects role=group on a div (use fieldset) and prefers <output> over role=status; useExhaustiveDependencies needs a useCallback-wrapped helper.
 - TanStack Router guards must read useInternetIdentity inside a component, not beforeLoad, since hooks cannot run in route options.
+
+## Modern Web Guidance
+
+Before any HTML, CSS, or client-side JS work, search and retrieve the Chrome team's guides, then follow them. Do not invent guidance.
+
+```sh
+npx -y modern-web-guidance@latest search "<query>" --skill-version 2026_05_16-c5e7870
+npx -y modern-web-guidance@latest retrieve "<id1>,<id2>"
+```
+
+If search is vague, run `npx -y modern-web-guidance@latest list --skill-version 2026_05_16-c5e7870`.
+
+Baseline Widely available features need no fallback. For anything newer, follow the fallback advice in the retrieved guide.

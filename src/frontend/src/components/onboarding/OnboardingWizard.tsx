@@ -87,6 +87,16 @@ export function OnboardingWizard({
     if (!draft.venue.address.trim()) next.address = copy("onboarding.required");
     if (!draft.venue.phone.trim()) next.phone = copy("onboarding.required");
     setErrors(next);
+    const focusId = next.name
+      ? "venue-name"
+      : next.address
+        ? "venue-address"
+        : next.phone
+          ? "venue-phone"
+          : null;
+    if (focusId) {
+      window.setTimeout(() => document.getElementById(focusId)?.focus(), 0);
+    }
     return Object.keys(next).length === 0;
   }, [draft.venue, copy]);
 

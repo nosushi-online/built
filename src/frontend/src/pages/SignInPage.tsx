@@ -22,7 +22,7 @@ export function SignInPage() {
   return (
     <div className="grid min-h-dvh bg-background lg:grid-cols-[1.05fr_1fr]">
       {/* Brand panel */}
-      <section className="relative hidden flex-col justify-between overflow-hidden bg-sidebar p-10 text-sidebar-foreground lg:flex">
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-sidebar p-10 text-sidebar-foreground lg:flex">
         <div className="flex items-center gap-2.5">
           <span className="flex size-9 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground">
             <UtensilsCrossed className="size-4" aria-hidden="true" />
@@ -57,10 +57,10 @@ export function SignInPage() {
         <p className="text-xs text-sidebar-foreground/40">
           © {new Date().getFullYear()} {t("app.name")}
         </p>
-      </section>
+      </aside>
 
       {/* Sign-in panel */}
-      <section className="flex flex-col">
+      <main className="flex flex-col">
         <div className="flex items-center justify-between px-6 py-5 lg:justify-end">
           <span className="font-display text-lg font-semibold tracking-tight text-foreground lg:hidden">
             {t("app.name")}
@@ -113,7 +113,7 @@ export function SignInPage() {
             </p>
           </div>
         </div>
-      </section>
+      </main>
     </div>
   );
 }

@@ -1,7 +1,15 @@
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { useI18n } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
 import { TeamRole } from "@/types";
-import type { ReactNode } from "react";
+import {
+  type ReactElement,
+  type ReactNode,
+  cloneElement,
+  isValidElement,
+  useId,
+} from "react";
 import { type SettingsKey, settingsText } from "./settingsCopy";
 
 /** Resolves settings copy against the active interface language. */
@@ -86,6 +94,18 @@ export function Field({
   children: ReactNode;
   className?: string;
 }) {
+  const errorId = useId();
+  const hintId = useId();
+  const describedBy = error ? errorId : hint ? hintId : undefined;
+  const control =
+    isValidElement(children) &&
+    (children.type === Input || children.type === Textarea)
+      ? cloneElement(children as ReactElement<Record<string, unknown>>, {
+          ...(describedBy ? { "aria-describedby": describedBy } : {}),
+          "aria-invalid": !!error,
+        })
+      : children;
+
   return (
     <div className={cn("space-y-1.5", className)}>
       <label
@@ -94,12 +114,14 @@ export function Field({
       >
         {label}
       </label>
-      {children}
+      {control}
       {hint && !error && (
-        <p className="text-xs text-muted-foreground">{hint}</p>
+        <p id={hintId} className="text-xs text-muted-foreground">
+          {hint}
+        </p>
       )}
       {error && (
-        <p role="alert" className="text-xs font-medium text-destructive">
+        <p id={errorId} className="text-xs font-medium text-destructive">
           {error}
         </p>
       )}

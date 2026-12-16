@@ -42,18 +42,26 @@ export function GuestForm({
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <Label htmlFor="guest-name">{t("booking.form.name")}</Label>
+          <Label htmlFor="guest-name">
+            {t("booking.form.name")}
+            <span aria-hidden="true"> *</span>
+          </Label>
           <Input
             id="guest-name"
+            name="name"
             data-ocid="booking.name_input"
             autoComplete="name"
+            enterKeyHint="next"
+            required
             value={value.name}
             aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? "guest-name-error" : undefined}
             onChange={(e) => set("name", e.target.value)}
             placeholder={t("booking.form.namePlaceholder")}
           />
           {errors.name && (
             <p
+              id="guest-name-error"
               data-ocid="booking.name_error"
               className="text-xs text-destructive"
             >
@@ -62,27 +70,40 @@ export function GuestForm({
           )}
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="guest-phone">{t("booking.form.phone")}</Label>
+          <Label htmlFor="guest-phone">
+            {t("booking.form.phone")}
+            <span aria-hidden="true"> *</span>
+          </Label>
           <Input
             id="guest-phone"
+            name="tel"
             data-ocid="booking.phone_input"
             type="tel"
             inputMode="tel"
             autoComplete="tel"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
+            required
             value={value.phone}
             aria-invalid={!!errors.phone}
+            aria-describedby={
+              errors.phone ? "guest-phone-error" : "guest-phone-hint"
+            }
             onChange={(e) => set("phone", e.target.value)}
             placeholder="+33 6 12 34 56 78"
           />
           {errors.phone ? (
             <p
+              id="guest-phone-error"
               data-ocid="booking.phone_error"
               className="text-xs text-destructive"
             >
               {errors.phone}
             </p>
           ) : (
-            <p className="text-xs text-muted-foreground">
+            <p id="guest-phone-hint" className="text-xs text-muted-foreground">
               {t("booking.form.phoneHint")}
             </p>
           )}
@@ -93,16 +114,23 @@ export function GuestForm({
         <Label htmlFor="guest-email">{t("booking.form.email")}</Label>
         <Input
           id="guest-email"
+          name="email"
           data-ocid="booking.email_input"
           type="email"
           autoComplete="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="next"
           value={value.email}
           aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "guest-email-error" : undefined}
           onChange={(e) => set("email", e.target.value)}
           placeholder="prenom@exemple.fr"
         />
         {errors.email && (
           <p
+            id="guest-email-error"
             data-ocid="booking.email_error"
             className="text-xs text-destructive"
           >
@@ -115,8 +143,10 @@ export function GuestForm({
         <Label htmlFor="guest-notes">{t("booking.form.notes")}</Label>
         <Textarea
           id="guest-notes"
+          name="notes"
           data-ocid="booking.notes_input"
           rows={2}
+          enterKeyHint="done"
           value={value.notes}
           onChange={(e) => set("notes", e.target.value)}
           placeholder={t("booking.form.notesPlaceholder")}

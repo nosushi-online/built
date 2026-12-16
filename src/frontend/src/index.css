@@ -18,6 +18,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     --font-display: "Figtree", sans-serif;
     --font-body: "Figtree", sans-serif;
     --font-mono: "Geist Mono", monospace;
@@ -84,6 +85,7 @@
   }
 
   .dark {
+    color-scheme: dark;
     --background: 0.195 0.014 160;
     --foreground: 0.945 0.012 95;
     --card: 0.235 0.016 160;
@@ -147,12 +149,24 @@
   body {
     @apply bg-background text-foreground font-body antialiased;
     font-feature-settings: "cv11", "ss01";
+    /* Match fallback x-height to Figtree while the web font swaps in. */
+    font-size-adjust: from-font;
   }
   h1,
   h2,
   h3,
   h4 {
     @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-size-adjust: ch-width from-font;
   }
 }
 
@@ -175,5 +189,29 @@
   }
   .label-caps {
     @apply text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground;
+  }
+}
+
+/* Spatial entrance motion is opt-in. Reduced motion keeps the final, visible state. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-slide-in-left,
+  .animate-pulse,
+  .animate-pulse-soft,
+  .animate-caret-blink {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .transition-smooth {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke, outline-color, opacity, box-shadow;
+  }
+
+  /* Keep a slow spin so loading still reads as in progress. */
+  .animate-spin {
+    animation-duration: 6s;
   }
 }

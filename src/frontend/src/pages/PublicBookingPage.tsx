@@ -81,13 +81,55 @@ export function PublicBookingPage({ slug }: { slug: string }) {
     setSlot(null);
   };
 
+  const updateDetails = (next: GuestDetails) => {
+    setDetails(next);
+    setErrors((current) => {
+      if (Object.keys(current).length === 0) return current;
+      const still = validateDetails(next, t);
+      const kept: Partial<Record<keyof GuestDetails, string>> = {};
+      for (const key of Object.keys(current) as (keyof GuestDetails)[]) {
+        if (key === "notes") {
+          if (slot === null && current.notes) kept.notes = current.notes;
+          continue;
+        }
+        if (still[key] && current[key]) kept[key] = current[key];
+      }
+      return kept;
+    });
+  };
+
+  const selectSlot = (value: bigint) => {
+    setSlot(value);
+    setErrors((current) => {
+      if (!current.notes) return current;
+      const { notes: _slotError, ...rest } = current;
+      return rest;
+    });
+  };
+
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitError(null);
     const nextErrors = validateDetails(details, t);
     if (slot === null) nextErrors.notes = t("booking.error.slot");
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0 || slot === null) return;
+    if (Object.keys(nextErrors).length > 0 || slot === null) {
+      const focusId = nextErrors.notes
+        ? "booking-slot-error"
+        : nextErrors.name
+          ? "guest-name"
+          : nextErrors.phone
+            ? "guest-phone"
+            : nextErrors.email
+              ? "guest-email"
+              : null;
+      if (focusId) {
+        window.setTimeout(() => {
+          document.getElementById(focusId)?.focus();
+        }, 0);
+      }
+      return;
+    }
 
     createBooking.mutate(
       {
@@ -282,7 +324,7 @@ export function PublicBookingPage({ slug }: { slug: string }) {
                 slots={availability.data?.slots ?? []}
                 services={services}
                 selected={slot}
-                onSelect={setSlot}
+                onSelect={selectSlot}
                 onWaitlist={() => {
                   document
                     .getElementById("guest-details")
@@ -293,8 +335,10 @@ export function PublicBookingPage({ slug }: { slug: string }) {
             )}
             {errors.notes && slot === null && !closed && (
               <p
+                id="booking-slot-error"
+                tabIndex={-1}
                 data-ocid="booking.slot_error"
-                className="mt-3 text-xs text-destructive"
+                className="mt-3 rounded-sm text-xs text-destructive focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destructive"
               >
                 {errors.notes}
               </p>
@@ -309,7 +353,11 @@ export function PublicBookingPage({ slug }: { slug: string }) {
         >
           <StepHeading step={4} title={t("booking.step.details")} />
           <div className="mt-4">
-            <GuestForm value={details} onChange={setDetails} errors={errors} />
+            <GuestForm
+              value={details}
+              onChange={updateDetails}
+              errors={errors}
+            />
           </div>
         </section>
 
